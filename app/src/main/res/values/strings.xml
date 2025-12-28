@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Alarm</string>
+    <string name="alarm_ringing">Alarm Ringing</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="snooze">Snooze</string>
+    <string name="shake_to_stop">Shake to Stop</string>
+    <string name="add_alarm">Add Alarm</string>
+    <string name="edit_alarm">Edit Alarm</string>
+    <string name="delete_alarm">Delete Alarm</string>
+    <string name="alarm_label">Alarm Label</string>
+    <string name="repeat">Repeat</string>
+    <string name="once">Once</string>
+    <string name="every_day">Every day</string>
+    <string name="vibrate">Vibrate</string>
+    <string name="gradual_volume">Gradual Volume</string>
+    <string name="shake_intensity">Shake Intensity</string>
+    <string name="statistics">Statistics</string>
+    <string name="presets">Presets</string>
+    <string name="alarms">Alarms</string>
+</resources>
