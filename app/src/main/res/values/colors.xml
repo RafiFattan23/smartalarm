@@ -9,4 +9,12 @@
     <color name="white">#FFFFFFFF</color>
     <color name="blue_500">#FF2196F3</color>
     <color name="blue_700">#FF1976D2</color>
+
+    <!-- Badge colors -->
+    <color name="badge_shake">#FFE0B2</color>
+    <color name="badge_gradual">#B2DFDB</color>
+
+    <!-- Background colors -->
+    <color name="bg_shake_settings">#424242</color>
+    <color name="bg_shake_border">#2196F3</color>
 </resources>

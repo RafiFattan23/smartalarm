@@ -18,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="08:00"
-            android:textSize="48sp"
+            android:textSize="42sp"
             android:textStyle="bold"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"/>
@@ -27,7 +27,8 @@
             android:id="@+id/switchEnabled"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvTime"
+            app:layout_constraintBottom_toBottomOf="@id/tvTime"
             app:layout_constraintEnd_toEndOf="parent"/>
 
         <TextView
@@ -35,8 +36,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Wake Up"
-            android:textSize="16sp"
-            android:layout_marginTop="8dp"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp"
+            android:singleLine="true"
+            android:ellipsize="end"
             app:layout_constraintTop_toBottomOf="@id/tvTime"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnDelete"/>
@@ -46,56 +49,68 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Mon, Tue, Wed, Thu, Fri"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:textColor="?android:attr/textColorSecondary"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
+            android:singleLine="true"
+            android:ellipsize="end"
             app:layout_constraintTop_toBottomOf="@id/tvLabel"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnDelete"/>
 
-        <TextView
-            android:id="@+id/tvTimeUntil"
+        <LinearLayout
+            android:id="@+id/layoutBadges"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="in 8 hr 30 min"
-            android:textSize="12sp"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp"
             app:layout_constraintTop_toBottomOf="@id/tvRepeatDays"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/badgeShake"/>
+            app:layout_constraintEnd_toStartOf="@id/btnDelete">
 
-        <TextView
-            android:id="@+id/badgeShake"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🤚 Shake"
-            android:textSize="10sp"
-            android:padding="4dp"
-            android:background="@drawable/bg_badge"
-            android:layout_marginTop="4dp"
-            android:layout_marginStart="8dp"
-            android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/tvRepeatDays"
-            app:layout_constraintStart_toEndOf="@id/tvTimeUntil"/>
+            <TextView
+                android:id="@+id/tvTimeUntil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="in 8 hr 30 min"
+                android:textSize="11sp"
+                android:textColor="?attr/colorPrimary"
+                android:textStyle="bold"/>
 
-        <TextView
-            android:id="@+id/badgeGradual"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="📈 Gradual"
-            android:textSize="10sp"
-            android:padding="4dp"
-            android:background="@drawable/bg_badge"
-            android:layout_marginStart="4dp"
-            android:visibility="gone"
-            app:layout_constraintTop_toTopOf="@id/badgeShake"
-            app:layout_constraintStart_toEndOf="@id/badgeShake"/>
+            <TextView
+                android:id="@+id/badgeShake"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🤚 Shake"
+                android:textSize="10sp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:background="@drawable/bg_badge_shake"
+                android:layout_marginStart="8dp"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/badgeGradual"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📈 Gradual"
+                android:textSize="10sp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:background="@drawable/bg_badge_gradual"
+                android:layout_marginStart="4dp"
+                android:visibility="gone"/>
+
+        </LinearLayout>
 
         <ImageButton
             android:id="@+id/btnDelete"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:src="@android:drawable/ic_menu_delete"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Delete"

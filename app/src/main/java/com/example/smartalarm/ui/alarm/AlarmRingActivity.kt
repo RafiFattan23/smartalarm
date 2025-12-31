@@ -159,18 +159,50 @@ class AlarmRingActivity : AppCompatActivity() {
     private fun snoozeAlarm() {
         snoozeCount++
 
-        // Schedule snooze (typically 5 minutes)
-        val snoozeIntent = android.content.Intent(this, AlarmService::class.java).apply {
-            putExtras(intent)
+        // Save statistics with snooze count
+        val stats = Statistics(
+            id = statisticsId,
+            alarmId = alarmId,
+            triggeredAt = triggeredTime,
+            stoppedAt = null, // Not stopped yet, just snoozed
+            snoozedCount = snoozeCount,
+            stopMethod = "snooze"
+        )
+
+        lifecycleScope.launch {
+            try {
+                if (statisticsId > 0) {
+                    statisticsViewModel.updateStatistics(stats)
+                } else {
+                    statisticsId = statisticsViewModel.saveStatistics(stats) as? Long ?: 0L
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
 
+        // Stop current alarm service
         stopService(android.content.Intent(this, AlarmService::class.java))
 
-        // Reschedule for 5 minutes later
-        lifecycleScope.launch {
-            delay(5 * 60 * 1000) // 5 minutes
-            startForegroundService(snoozeIntent)
-        }
+        // Schedule snooze alarm for 5 minutes later
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        handler.postDelayed({
+            val snoozeIntent = android.content.Intent(applicationContext, AlarmService::class.java).apply {
+                putExtra("ALARM_ID", alarmId)
+                putExtra("ALARM_LABEL", intent.getStringExtra("ALARM_LABEL") ?: "Alarm")
+                putExtra("SHAKE_TO_STOP", shakeToStop)
+                putExtra("SHAKE_INTENSITY", shakeIntensity)
+                putExtra("GRADUAL_MODE", intent.getBooleanExtra("GRADUAL_MODE", false))
+                putExtra("VIBRATE", intent.getBooleanExtra("VIBRATE", true))
+                putExtra("RINGTONE_URI", intent.getStringExtra("RINGTONE_URI"))
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startForegroundService(snoozeIntent)
+            } else {
+                startService(snoozeIntent)
+            }
+        }, 5 * 60 * 1000) // 5 minutes
 
         finish()
     }

@@ -109,9 +109,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp"
-            android:background="@drawable/bg_badge"
+            android:background="@drawable/bg_shake_settings"
             android:visibility="gone"
             android:layout_marginTop="8dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
             app:layout_constraintTop_toBottomOf="@id/switchShakeToStop">
 
             <TextView
@@ -119,13 +121,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Intensity: 3"
-                android:textSize="14sp"/>
+                android:textSize="14sp"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"/>
 
             <SeekBar
                 android:id="@+id/seekBarShakeIntensity"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"/>
+                android:layout_marginTop="8dp"
+                android:progressTint="?attr/colorPrimary"
+                android:thumbTint="?attr/colorPrimary"/>
 
         </LinearLayout>
 

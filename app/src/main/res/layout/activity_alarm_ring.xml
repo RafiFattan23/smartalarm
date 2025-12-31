@@ -62,9 +62,12 @@
         android:id="@+id/btnDismiss"
         android:layout_width="0dp"
         android:layout_height="64dp"
-        android:text="Dismiss"
+        android:text="DISMISS"
         android:textSize="18sp"
+        android:textColor="@android:color/white"
         app:cornerRadius="32dp"
+        app:strokeColor="@android:color/white"
+        app:strokeWidth="2dp"
         app:layout_constraintBottom_toTopOf="@id/btnSnooze"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -74,8 +77,11 @@
         android:id="@+id/btnSnooze"
         android:layout_width="0dp"
         android:layout_height="64dp"
-        android:text="Snooze"
+        android:text="SNOOZE"
         android:textSize="18sp"
+        android:textColor="@android:color/white"
+        app:strokeColor="@android:color/white"
+        app:strokeWidth="2dp"
         app:cornerRadius="32dp"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -83,3 +89,4 @@
         app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
